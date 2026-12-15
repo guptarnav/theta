@@ -1,4 +1,4 @@
-import { AnimatePresence, motion } from 'framer-motion'
+import { AnimatePresence, m } from 'framer-motion'
 import { useEffect, useRef, useState } from 'react'
 import { addLog, deleteLog } from '../lib/actions'
 import { useUI } from '../store'
@@ -49,8 +49,8 @@ export function QuickLog() {
   return (
     <AnimatePresence>
       {logOpen && (
-        <motion.div className="fixed inset-0 z-50 flex items-end justify-center bg-black/50 sm:items-center" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.15 }} onMouseDown={(e) => e.target === e.currentTarget && closeLog()}>
-          <motion.form
+        <m.div className="fixed inset-0 z-50 flex items-end justify-center bg-black/50 sm:items-center" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.15 }} onMouseDown={(e) => e.target === e.currentTarget && closeLog()}>
+          <m.form
             role="dialog"
             aria-label="Quick log"
             className="card w-full max-w-[520px] rounded-b-none p-4 pb-[max(16px,env(safe-area-inset-bottom))] sm:rounded-b-lg"
@@ -87,8 +87,8 @@ export function QuickLog() {
               <span className="text-xs text-fg-3">Enter to save. Esc to close.</span>
               <button type="submit" className="btn btn-on text-sm" disabled={!(mins ?? parseDuration(custom))}>Log</button>
             </div>
-          </motion.form>
-        </motion.div>
+          </m.form>
+        </m.div>
       )}
     </AnimatePresence>
   )
@@ -105,10 +105,10 @@ export function UndoToast() {
   return (
     <AnimatePresence>
       {undo && (
-        <motion.div key={undo.key} className="card fixed bottom-20 left-1/2 z-50 flex -translate-x-1/2 items-center gap-4 px-4 py-2 text-sm sm:bottom-6" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.15 }} role="status">
+        <m.div key={undo.key} className="card fixed bottom-20 left-1/2 z-50 flex -translate-x-1/2 items-center gap-4 px-4 py-2 text-sm sm:bottom-6" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.15 }} role="status">
           <span className="text-fg-2">{undo.label}</span>
           <button className="text-fg underline-offset-2 hover:underline" onClick={() => { undo.run(); setUndo(null) }}>Undo</button>
-        </motion.div>
+        </m.div>
       )}
     </AnimatePresence>
   )

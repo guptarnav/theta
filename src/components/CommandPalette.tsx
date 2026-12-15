@@ -1,4 +1,4 @@
-import { AnimatePresence, motion } from 'framer-motion'
+import { AnimatePresence, m } from 'framer-motion'
 import { useEffect, useMemo, useState } from 'react'
 import { SCREENS, useUI } from '../store'
 
@@ -48,8 +48,8 @@ export function CommandPalette({ startZetamac }: { startZetamac: () => void }) {
   return (
     <AnimatePresence>
       {paletteOpen && (
-        <motion.div className="fixed inset-0 z-50 flex items-start justify-center bg-black/50 px-4 pt-[15vh]" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.12 }} onMouseDown={(e) => e.target === e.currentTarget && setPalette(false)}>
-          <motion.div role="dialog" aria-label="Command palette" className="card w-full max-w-[520px] overflow-hidden" initial={{ y: -8, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 0.15 }}>
+        <m.div className="fixed inset-0 z-50 flex items-start justify-center bg-black/50 px-4 pt-[15vh]" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.12 }} onMouseDown={(e) => e.target === e.currentTarget && setPalette(false)}>
+          <m.div role="dialog" aria-label="Command palette" className="card w-full max-w-[520px] overflow-hidden" initial={{ y: -8, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 0.15 }}>
             <input
               autoFocus
               aria-label="Command"
@@ -75,8 +75,8 @@ export function CommandPalette({ startZetamac }: { startZetamac: () => void }) {
               ))}
               {!list.length && <li className="px-4 py-2 text-fg-3">No match</li>}
             </ul>
-          </motion.div>
-        </motion.div>
+          </m.div>
+        </m.div>
       )}
     </AnimatePresence>
   )

@@ -1,23 +1,33 @@
-import { animate, motion, useMotionValue, useReducedMotion } from 'framer-motion'
+import { m, useReducedMotion } from 'framer-motion'
 import { useEffect, useRef, type ReactNode } from 'react'
 
 const ease = [0.16, 1, 0.3, 1] as const
 
-/** Number that ticks toward its new value instead of jumping. */
+/** Number that ticks toward its new value (ease-out, 300ms) instead of jumping. */
 export function Num({ value, digits = 0, className = '', suffix = '' }: { value: number; digits?: number; className?: string; suffix?: string }) {
   const ref = useRef<HTMLSpanElement>(null)
-  const mv = useMotionValue(value)
+  const shown = useRef(value)
   const reduce = useReducedMotion()
   useEffect(() => {
     const fmt = (v: number) => v.toFixed(digits) + suffix
-    if (reduce) {
-      mv.set(value)
+    const from = shown.current
+    if (reduce || from === value) {
+      shown.current = value
       if (ref.current) ref.current.textContent = fmt(value)
       return
     }
-    const c = animate(mv, value, { duration: 0.3, ease, onUpdate: (v) => ref.current && (ref.current.textContent = fmt(v)) })
-    return () => c.stop()
-  }, [value, digits, suffix, mv, reduce])
+    const t0 = performance.now()
+    let raf = 0
+    const step = (t: number) => {
+      const k = Math.min(1, (t - t0) / 300)
+      const v = from + (value - from) * (1 - Math.pow(1 - k, 3))
+      shown.current = v
+      if (ref.current) ref.current.textContent = fmt(v)
+      if (k < 1) raf = requestAnimationFrame(step)
+    }
+    raf = requestAnimationFrame(step)
+    return () => cancelAnimationFrame(raf)
+  }, [value, digits, suffix, reduce])
   return (
     <span ref={ref} className={`num ${className}`}>
       {value.toFixed(digits) + suffix}
@@ -31,7 +41,7 @@ export function Bar({ value, className = '', h = 3 }: { value: number; className
   const full = v >= 1
   return (
     <div className={`w-full overflow-hidden rounded-full bg-surface-2 ${className}`} style={{ height: h }} role="progressbar" aria-valuenow={Math.round(v * 100)} aria-valuemin={0} aria-valuemax={100}>
-      <motion.div
+      <m.div
         className="h-full rounded-full bg-accent"
         initial={false}
         animate={{ width: `${v * 100}%`, opacity: full ? 1 : 0.55 }}
@@ -54,7 +64,7 @@ export function Ring({ value, size = 168, stroke = 10, children }: { value: numb
   }, [closed])
   return (
     <div className="relative" style={{ width: size, height: size }}>
-      <motion.svg
+      <m.svg
         width={size}
         height={size}
         viewBox={`0 0 ${size} ${size}`}
@@ -63,7 +73,7 @@ export function Ring({ value, size = 168, stroke = 10, children }: { value: numb
         transition={{ duration: 1.2, ease: 'easeOut', delay: 0.3 }}
       >
         <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="var(--surface-2)" strokeWidth={stroke} />
-        <motion.circle
+        <m.circle
           cx={size / 2}
           cy={size / 2}
           r={r}
@@ -75,7 +85,7 @@ export function Ring({ value, size = 168, stroke = 10, children }: { value: numb
           animate={{ pathLength: v, opacity: v > 0 ? 1 : 0 }}
           transition={{ pathLength: { type: 'spring', stiffness: 120, damping: 24 }, opacity: { duration: 0.15 } }}
         />
-      </motion.svg>
+      </m.svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center">{children}</div>
     </div>
   )
