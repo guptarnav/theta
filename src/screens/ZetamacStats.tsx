@@ -122,7 +122,7 @@ export default function ZetamacStats() {
                   {heatDays.map((day) => {
                     const v = heat.med.get(`${f}|${day}`)
                     const r = v ? Math.min(1, Math.max(0.08, (v / heat.overall - 0.5) / 1.5)) : 0
-                    return <td key={day} title={v ? `${day}: ${Math.round(v)} ms` : day} className="h-3.5 w-3.5 p-px"><div className="h-3 w-3 rounded-[2px]" style={{ background: v ? 'var(--fg)' : 'var(--surface-2)', opacity: v ? r : 1 }} /></td>
+                    return <td key={day} title={v ? `${day}: ${Math.round(v)} ms` : day} className="h-3.5 w-3.5 p-px"><div className="h-3 w-3 rounded-[4px]" style={{ background: v ? 'var(--fg)' : 'var(--surface-2)', opacity: v ? r : 1 }} /></td>
                   })}
                 </tr>
               ))}

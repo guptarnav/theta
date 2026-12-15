@@ -36,15 +36,15 @@ export function Num({ value, digits = 0, className = '', suffix = '' }: { value:
 }
 
 /** Thin progress bar. Partial fill is dimmed accent; at 100% it locks into solid accent. */
-export function Bar({ value, className = '', h = 3 }: { value: number; className?: string; h?: number }) {
+export function Bar({ value, className = '', h = 6, label = 'Progress' }: { value: number; className?: string; h?: number; label?: string }) {
   const v = Math.max(0, Math.min(1, value || 0))
   const full = v >= 1
   return (
-    <div className={`w-full overflow-hidden rounded-full bg-surface-2 ${className}`} style={{ height: h }} role="progressbar" aria-valuenow={Math.round(v * 100)} aria-valuemin={0} aria-valuemax={100}>
+    <div className={`w-full overflow-hidden rounded-full bg-surface-2 ${className}`} style={{ height: h }} role="progressbar" aria-label={label} aria-valuenow={Math.round(v * 100)} aria-valuemin={0} aria-valuemax={100}>
       <m.div
         className="h-full rounded-full bg-accent"
         initial={false}
-        animate={{ width: `${v * 100}%`, opacity: full ? 1 : 0.55 }}
+        animate={{ width: `${v * 100}%`, opacity: full ? 1 : 0.6 }}
         transition={{ width: { type: 'spring', stiffness: 260, damping: 32 }, opacity: { duration: 0.3, ease } }}
       />
     </div>
@@ -112,7 +112,7 @@ export function Section({ title, right, children, className = '' }: { title: str
   return (
     <section className={`mt-8 ${className}`}>
       <div className="mb-3 flex items-baseline justify-between">
-        <h2 className="label">{title}</h2>
+        <h2 className="text-sm font-medium text-fg-2">{title}</h2>
         {right}
       </div>
       {children}

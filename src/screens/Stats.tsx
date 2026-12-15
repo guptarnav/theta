@@ -104,7 +104,7 @@ export default function Stats() {
       </Section>
 
       <Section title="Pace and projection">
-        <ul className="divide-y divide-line border-y border-line text-sm">
+        <ul className="card divide-y divide-line overflow-hidden px-4 text-sm">
           {c.tracks.map((t) => {
             const u = unitsFor(t, d)
             const tgt = u.target ?? 0

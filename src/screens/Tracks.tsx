@@ -17,7 +17,7 @@ export default function Tracks() {
   const t = c.tracks.find((x) => x.id === sub)
   if (!t)
     return (
-      <div className="divide-y divide-line border-y border-line">
+      <div className="card divide-y divide-line overflow-hidden px-4">
         {c.tracks.map((x) => {
           const u = unitsFor(x, d)
           return (
@@ -68,7 +68,7 @@ function TrackDetail({ t, d }: { t: Track; d: AppData }) {
 
       <Section title="Recent logs">
         {logs.length ? (
-          <ul className="divide-y divide-line border-y border-line text-sm">
+          <ul className="card divide-y divide-line overflow-hidden px-4 text-sm">
             {logs.map((l) => {
               const lp = localParts(l.ts)
               return (
@@ -100,7 +100,7 @@ function LeetCode({ d }: { d: AppData }) {
     <>
       {queue.length > 0 && (
         <Section title={`Re-solve today (${queue.length})`}>
-          <ul className="divide-y divide-line border-y border-line text-sm">
+          <ul className="card divide-y divide-line overflow-hidden px-4 text-sm">
             {queue.map((r) => {
               const p = neet.find((x) => x.id === r.id)
               return (
@@ -126,7 +126,7 @@ function LeetCode({ d }: { d: AppData }) {
           return (
             <div key={topic} className="mb-6">
               <div className="mb-1 flex justify-between text-xs text-fg-3"><span>{topic}</span><span className="num">{done}/{all}</span></div>
-              <ul className="divide-y divide-line border-y border-line text-sm">
+              <ul className="card divide-y divide-line overflow-hidden px-4 text-sm">
                 {ps.map((p) => <LcRow key={p.id} p={p} rec={status.get(p.id)} />)}
               </ul>
             </div>
@@ -164,19 +164,22 @@ const SOURCES = ['Green Book', 'Fifty Challenging Problems', 'Other']
 
 function Probability({ d }: { d: AppData }) {
   const today = todayKey()
-  const [f, setF] = useState({ source: SOURCES[0], chapter: '', number: '', topic: '', minutes: '' })
+  const last = [...d.probability].sort((a, b) => b.ts - a.ts)[0]
+  const nextNum = (n?: string) => (n && /^\d+$/.test(n) ? String(Number(n) + 1) : '')
+  const [f, setF] = useState({ source: last?.source ?? SOURCES[0], chapter: last?.chapter ?? '', number: nextNum(last?.number), topic: last?.topic ?? '', minutes: '' })
+  const [details, setDetails] = useState(false)
   const queue = reviewQueue(d.probability, today)
   const rows = [...d.probability].sort((a, b) => b.ts - a.ts).slice(0, 40)
+  const todayCount = d.probability.filter((r) => r.day === today).length
   const submit = (correct: boolean) => {
-    if (!f.number) return
-    addProb({ source: f.source, chapter: f.chapter, number: f.number, topic: f.topic, correct, minutes: Number(f.minutes) || 0 })
-    setF({ ...f, number: '', minutes: '' })
+    addProb({ source: f.source, chapter: f.chapter, number: f.number || String(d.probability.length + 1), topic: f.topic, correct, minutes: Number(f.minutes) || 0 })
+    setF({ ...f, number: nextNum(f.number || String(d.probability.length + 1)), minutes: '' })
   }
   return (
     <>
       {queue.length > 0 && (
         <Section title={`Review today (${queue.length})`}>
-          <ul className="divide-y divide-line border-y border-line text-sm">
+          <ul className="card divide-y divide-line overflow-hidden px-4 text-sm">
             {queue.map((r) => (
               <li key={r.id} className="flex items-center justify-between py-2">
                 <span>{r.source} {r.chapter}.{r.number} <span className="text-fg-3">{r.topic}</span></span>
@@ -189,22 +192,28 @@ function Probability({ d }: { d: AppData }) {
           </ul>
         </Section>
       )}
-      <Section title="Add problem">
-        <div className="grid grid-cols-2 gap-2 sm:grid-cols-6">
-          <select aria-label="Source" className="field col-span-2 text-sm" value={f.source} onChange={(e) => setF({ ...f, source: e.target.value })}>{SOURCES.map((s) => <option key={s}>{s}</option>)}</select>
-          <input aria-label="Chapter" className="field text-sm" placeholder="Chapter" value={f.chapter} onChange={(e) => setF({ ...f, chapter: e.target.value })} />
-          <input aria-label="Number" className="field text-sm" placeholder="No." value={f.number} onChange={(e) => setF({ ...f, number: e.target.value })} />
-          <input aria-label="Topic" className="field text-sm" placeholder="Topic" value={f.topic} onChange={(e) => setF({ ...f, topic: e.target.value })} />
-          <input aria-label="Minutes" className="field num text-sm" placeholder="min" inputMode="numeric" value={f.minutes} onChange={(e) => setF({ ...f, minutes: e.target.value.replace(/\D/g, '') })} />
+      <div className="card mt-6 p-5">
+        <div className="flex items-baseline justify-between">
+          <span className="text-sm text-fg-2">Next: {f.source}{f.chapter ? ` ch. ${f.chapter}` : ''}{f.number ? ` #${f.number}` : ''}</span>
+          <span className="num text-sm text-fg-3">{todayCount} today</span>
         </div>
-        <div className="mt-2 flex gap-2">
-          <button className="btn text-sm" onClick={() => submit(true)} disabled={!f.number}>Correct</button>
-          <button className="btn text-sm" onClick={() => submit(false)} disabled={!f.number}>Wrong</button>
-          <span className="self-center text-xs text-fg-3">Wrong ones resurface at +2 and +7 days.</span>
+        <div className="mt-4 grid grid-cols-2 gap-3">
+          <button className="btn py-4 text-base" onClick={() => submit(true)} data-testid="prob-correct">Got it right</button>
+          <button className="btn py-4 text-base" onClick={() => submit(false)} data-testid="prob-wrong">Got it wrong</button>
         </div>
-      </Section>
+        <button className="mt-3 text-sm text-fg-3 hover:text-fg-2" onClick={() => setDetails(!details)}>{details ? 'Hide details' : 'Change book, chapter, number'}</button>
+        {details && (
+          <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-5">
+            <select aria-label="Source" className="field col-span-2 text-sm" value={f.source} onChange={(e) => setF({ ...f, source: e.target.value })}>{SOURCES.map((s) => <option key={s}>{s}</option>)}</select>
+            <input aria-label="Chapter" className="field text-sm" placeholder="Chapter" value={f.chapter} onChange={(e) => setF({ ...f, chapter: e.target.value })} />
+            <input aria-label="Number" className="field text-sm" placeholder="No." value={f.number} onChange={(e) => setF({ ...f, number: e.target.value })} />
+            <input aria-label="Topic" className="field text-sm" placeholder="Topic" value={f.topic} onChange={(e) => setF({ ...f, topic: e.target.value })} />
+          </div>
+        )}
+        <p className="mt-3 text-xs text-fg-3">Wrong ones come back for review in 2 and 7 days.</p>
+      </div>
       <Section title="History">
-        <ul className="divide-y divide-line border-y border-line text-sm">
+        <ul className="card divide-y divide-line overflow-hidden px-4 text-sm">
           {rows.map((r) => (
             <li key={r.id} className="flex items-center justify-between gap-3 py-2">
               <span className="num w-12 text-fg-3">{r.day.slice(5)}</span>
@@ -231,17 +240,16 @@ function Outreach({ d }: { d: AppData }) {
   const counts = OSTATUS.map((s) => [s, d.outreach.filter((r) => r.status === s).length] as const)
   return (
     <>
-      <Section title="Add email">
-        <form className="grid grid-cols-2 gap-2 sm:grid-cols-[1fr_1fr_auto_auto]" onSubmit={(e) => { e.preventDefault(); if (!f.company) return; addOutreach(f.company, f.founder, f.date); setF({ ...f, company: '', founder: '' }) }}>
-          <input aria-label="Company" className="field text-sm" placeholder="Company" value={f.company} onChange={(e) => setF({ ...f, company: e.target.value })} />
-          <input aria-label="Founder" className="field text-sm" placeholder="Founder" value={f.founder} onChange={(e) => setF({ ...f, founder: e.target.value })} />
-          <input aria-label="Date" type="date" className="field num text-sm" value={f.date} onChange={(e) => setF({ ...f, date: e.target.value })} />
-          <button className="btn text-sm" type="submit">Add</button>
-        </form>
-        <div className="num mt-3 flex flex-wrap gap-4 text-xs text-fg-3">{counts.map(([s, n]) => <span key={s}>{s} {n}</span>)}</div>
-      </Section>
+      <div className="card mt-6 p-5">
+        <div className="flex gap-2">
+          <input aria-label="Company" className="field min-w-0 flex-1 text-sm" placeholder="Company (optional)" value={f.company} onChange={(e) => setF({ ...f, company: e.target.value })} />
+          <input aria-label="Founder" className="field min-w-0 flex-1 text-sm" placeholder="Founder (optional)" value={f.founder} onChange={(e) => setF({ ...f, founder: e.target.value })} />
+        </div>
+        <button className="btn btn-on mt-3 w-full py-3.5 text-base" onClick={() => { addOutreach(f.company || 'Untitled', f.founder, today); setF({ ...f, company: '', founder: '' }) }} data-testid="outreach-add">+1 email sent</button>
+        <div className="num mt-3 flex flex-wrap gap-3 text-xs text-fg-3">{counts.map(([s, n]) => <span key={s}>{s} {n}</span>)}</div>
+      </div>
       <Section title="Emails">
-        <ul className="divide-y divide-line border-y border-line text-sm">
+        <ul className="card divide-y divide-line overflow-hidden px-4 text-sm">
           {rows.map((r) => (
             <li key={r.id} className="flex flex-wrap items-center gap-3 py-2">
               <span className="num w-12 text-fg-3">{r.date.slice(5)}</span>
@@ -270,7 +278,7 @@ function Milestones({ t, d }: { t: Track; d: AppData }) {
   const [editing, setEditing] = useState<string | null>(null)
   return (
     <Section title="Milestones">
-      <ul className="divide-y divide-line border-y border-line text-sm">
+      <ul className="card divide-y divide-line overflow-hidden px-4 text-sm">
         {ms.map((m) => (
           <li key={m.id} className="flex items-center gap-3 py-2">
             <input type="checkbox" aria-label={m.text} checked={m.done} onChange={() => toggleMilestone(m)} className="accent-[var(--accent)]" />

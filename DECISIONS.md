@@ -87,3 +87,21 @@ Judgment calls made while building lockin, in ticket order.
 - The report and the Review screen share `src/lib/report.ts`. `npm run build:report` bundles it into `data-repo/scripts/report.mjs`, which runs in the data repo without dependencies.
 - GitHub cron runs in UTC. The workflow runs hourly through Sunday and early Monday UTC, and the script writes only when it is Sunday 21:00 in the configured report time zone. This handles both IST and ET without editing the cron. Manual runs can force a report.
 - Review answers save on blur, one record per ISO week.
+
+## Redesign: simpler logging, rounded UI, leaderboards
+
+Requested after the first deploy: less typing, smoother rounded visuals, leaderboards, more customization.
+
+- Visual system: 20px card radius, pill buttons, filled surfaces instead of hairline-ruled lists, a floating pill tab bar on mobile, a bottom sheet with a spring for logging. Accent is still reserved for progress.
+- Logging: a start/stop timer was considered and rejected; the concern was that people will not start a timer. Instead each track is a tile and one tap logs the track's usual amount. The usual amount is the last amount logged to that track, else about half the daily target rounded to 15 minutes (15 to 60). The toast offers Undo and Change (Change undoes and opens the sheet on that track).
+- The log sheet has no required typing: track chips, duration chips, and a 15-minute stepper. The note is behind "Add a note".
+- Probability logging is two buttons (right, wrong). Book, chapter, and topic carry over from the last entry and the number auto-increments; editing them is optional.
+- Outreach is one "+1 email sent" button; company and founder are optional (stored as "Untitled" when empty).
+- Track templates for CS and math students make customization one tap instead of a form.
+- The original brief excluded leaderboards (no gamification). The user asked for them explicitly, so they were added, limited to a plain ranked list: no points, badges, or notifications.
+- Leaderboard backend is Supabase with row-level security, chosen over a shared GitHub repository because friends can join with an email link instead of creating a personal access token. Only daily totals are shared. The Supabase client is loaded only when leaderboards are configured and opened, so it does not affect first load.
+- Auth uses the PKCE flow so the returned `?code=` does not collide with the hash router.
+- Supabase settings come from build variables (`SUPABASE_URL`, `SUPABASE_ANON_KEY` as Actions variables) with a Settings override for self-hosted copies.
+- Navigation: Today, Tracks, Zetamac ("Math" on the mobile tab bar for width), Friends, Stats; Review is in the desktop nav and the command palette; Settings is the gear.
+- Contrast: the tertiary gray was raised to pass WCAG AA on both themes, and progress bars have accessible names (Lighthouse accessibility audit).
+- Lighthouse 13 (used for checks) no longer has a PWA category; installability is covered by the manifest, service worker, and icons.

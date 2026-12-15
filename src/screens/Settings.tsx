@@ -5,6 +5,8 @@ import { DEFAULT_CONFIG, slug, validateConfig, type TermConfig, type Track, type
 import { kvGet, kvSet } from '../lib/db'
 import { exportAll, importAll, restoreAll } from '../lib/sync'
 import { Section } from '../components/ui'
+import { fromTemplate, TEMPLATES } from '../lib/templates'
+import { saveSocialConfig, socialConfig } from '../lib/social-config'
 import { useUI } from '../store'
 
 const KINDS: TrackKind[] = ['generic', 'milestones', 'leetcode', 'probability', 'outreach', 'zetamac']
@@ -70,6 +72,14 @@ export default function Settings() {
       </Section>
 
       <Section title="Tracks" right={<button className="btn text-xs" onClick={() => upd({ tracks: [...c.tracks, { id: uniqueId('new-track', c.tracks), name: 'New track', kind: 'generic', unitTarget: null, unitLabel: 'units', daily: [{ from: c.start, hours: 1 }] }] })}>Add track</button>}>
+        <div className="mb-4">
+          <span className="label">Add from a template</span>
+          <div className="mt-2 flex flex-wrap gap-2">
+            {TEMPLATES.filter((tpl) => !c.tracks.some((t) => t.name === tpl.name)).map((tpl) => (
+              <button key={tpl.id} className="btn text-sm" onClick={() => upd({ tracks: [...c.tracks, fromTemplate(tpl, c.start, c.tracks)] })}>+ {tpl.name}</button>
+            ))}
+          </div>
+        </div>
         <div className="space-y-4">
           {c.tracks.map((t, i) => (
             <div key={t.id} className="card p-3 text-sm">
@@ -122,6 +132,7 @@ export default function Settings() {
       </Section>
 
       <SyncSettings flash={flash} />
+      <SocialSettings flash={flash} />
 
       <Section title="Data">
         <div className="flex flex-wrap gap-2">
@@ -198,6 +209,25 @@ function SyncSettings({ flash }: { flash: (m: string) => void }) {
         {has && <button className="btn text-sm" onClick={async () => { await kvSet('sync', { repo, token: '' }); setHas(false); useUI.getState().setSync({ state: 'off' }); flash('Token removed') }}>Remove token</button>}
       </div>
       <p className="mt-2 text-xs text-fg-3">Token: fine-grained, repository access limited to the data repo, Contents read and write. Stored only in this browser's IndexedDB.</p>
+    </Section>
+  )
+}
+
+function SocialSettings({ flash }: { flash: (m: string) => void }) {
+  const cur = socialConfig()
+  const [url, setUrl] = useState(cur?.url ?? '')
+  const [key, setKey] = useState(cur?.key ?? '')
+  return (
+    <Section title="Leaderboard server">
+      <div className="grid grid-cols-1 gap-2 text-sm sm:grid-cols-2">
+        <L label="Supabase URL"><input className="field w-full" placeholder="https://xyz.supabase.co" value={url} onChange={(e) => setUrl(e.target.value.trim())} /></L>
+        <L label="Anon (public) key"><input className="field w-full" placeholder="eyJ..." value={key} onChange={(e) => setKey(e.target.value.trim())} /></L>
+      </div>
+      <div className="mt-3 flex gap-2">
+        <button className="btn text-sm" disabled={!url.startsWith('https://') || !key} onClick={() => { saveSocialConfig({ url, key }); flash('Leaderboard server saved') }}>Save</button>
+        <button className="btn text-sm" onClick={() => { saveSocialConfig(null); setUrl(''); setKey(''); flash('Using build defaults') }}>Reset</button>
+      </div>
+      <p className="mt-2 text-xs text-fg-3">Only needed for a self-hosted copy. The anon key is public; row-level security protects the data.</p>
     </Section>
   )
 }

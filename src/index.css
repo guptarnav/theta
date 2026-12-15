@@ -4,25 +4,29 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Design tokens. Spacing follows Tailwind's 4px unit; layout uses multiples of 8px (2, 4, 6, 8...). */
+/* Design tokens. Soft, rounded surfaces; spacing on a 4px unit, layout in multiples of 8px. */
 :root {
   --accent: #22c55e;
-  --bg: #fafafa;
+  --bg: #f6f6f7;
   --surface: #ffffff;
-  --surface-2: #f2f2f3;
-  --line: #e4e4e7;
-  --fg: #0b0b0c;
-  --fg-2: #52525b;
-  --fg-3: #8a8a93;
+  --surface-2: #efeff1;
+  --surface-3: #e5e5e8;
+  --line: rgba(0, 0, 0, 0.06);
+  --fg: #111113;
+  --fg-2: #4b4b52;
+  --fg-3: #6b6b73;
+  --radius: 20px;
+  --radius-sm: 12px;
 }
 .dark {
   --bg: #0b0b0c;
-  --surface: #131315;
-  --surface-2: #1b1b1e;
-  --line: #26262a;
-  --fg: #ededee;
-  --fg-2: #a1a1aa;
-  --fg-3: #6e6e76;
+  --surface: #151517;
+  --surface-2: #1e1e21;
+  --surface-3: #28282c;
+  --line: rgba(255, 255, 255, 0.06);
+  --fg: #f2f2f3;
+  --fg-2: #b4b4bb;
+  --fg-3: #8e8e96;
 }
 
 @theme {
@@ -32,6 +36,7 @@
   --color-bg: var(--bg);
   --color-surface: var(--surface);
   --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
   --color-line: var(--line);
   --color-fg: var(--fg);
   --color-fg-2: var(--fg-2);
@@ -65,47 +70,78 @@ input::-webkit-inner-spin-button {
   -webkit-appearance: none;
 }
 :focus-visible {
-  outline: 1px solid var(--fg-3);
+  outline: 2px solid var(--fg-3);
   outline-offset: 2px;
-}
-.label {
-  font-size: 11px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--fg-3);
+  border-radius: 8px;
 }
 .field {
   background: var(--surface-2);
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  padding: 6px 8px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
   outline: none;
   min-width: 0;
+  transition: border-color 150ms ease-out, background 150ms ease-out;
 }
 .field:focus {
-  border-color: var(--fg-3);
+  border-color: var(--surface-3);
+  background: var(--surface);
 }
 .btn {
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  padding: 6px 12px;
+  border-radius: 999px;
+  padding: 8px 16px;
   color: var(--fg-2);
-  background: transparent;
+  background: var(--surface-2);
   cursor: pointer;
+  transition: background 150ms ease-out, color 150ms ease-out, transform 150ms ease-out;
+  -webkit-user-select: none;
+  user-select: none;
 }
 .btn:hover {
   color: var(--fg);
-  border-color: var(--fg-3);
+  background: var(--surface-3);
+}
+.btn:active {
+  transform: scale(0.97);
+}
+.btn:disabled {
+  opacity: 0.4;
+  pointer-events: none;
 }
 .btn-on {
-  color: var(--fg);
-  background: var(--surface-2);
-  border-color: var(--fg-3);
+  color: var(--bg);
+  background: var(--fg);
+}
+.btn-on:hover {
+  color: var(--bg);
+  background: var(--fg-2);
+}
+.btn-ghost {
+  background: transparent;
 }
 .card {
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: var(--radius);
+}
+.tile {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  transition: background 150ms ease-out, transform 150ms ease-out;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.tile:hover {
+  background: var(--surface-2);
+}
+.tile:active {
+  transform: scale(0.98);
+}
+.label {
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  color: var(--fg-3);
 }
 @media (prefers-reduced-motion: reduce) {
   *,

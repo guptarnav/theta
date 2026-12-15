@@ -1,17 +1,19 @@
 # lockin
 
-A local-first progress tracker for term goals, with a mental math trainer that reproduces arithmetic.zetamac.com and drills weak fact families.
+A local-first accountability tracker for CS and math students: one-tap logging, daily targets, streaks, group leaderboards, and a mental math trainer that reproduces arithmetic.zetamac.com and drills weak fact families.
 
 Live: https://guptarnav.github.io/lockin/
 
 ## What it does
 
-- Logs hours per track (quick-log: `L`, or the bar at the bottom on mobile) and shows today's remaining time, a composite daily ring, per-track bars for today and for the term, a streak, and a heatmap.
+- One tap on a track tile logs that track's usual session (the last amount used, or about half its daily target), with Undo and Change. The log sheet (`L`, or `+` on mobile) picks a track and an amount with chips and a 15-minute stepper; a note is optional. Nothing requires typing.
+- Shows today's remaining time, a composite daily ring, per-track progress for today and for the term, a streak, and a heatmap.
+- Group leaderboards (optional, Supabase): sign in, create or join a group with an invite code, and rank by hours, problems, Zetamac best, or streak for today, this week, or the term. Only daily totals are shared.
 - Tracks unit progress: LeetCode (NeetCode 150 with spaced re-solves), probability problems (with review of wrong answers), outreach emails (with follow-up flags), and milestone checklists (with a public GitHub commit count where configured).
 - Runs a Zetamac clone with per-problem logging, score and latency statistics, a weakness model, and a weakness drill.
 - Stores everything in IndexedDB and syncs JSON files to a private GitHub repository.
 
-It is not a focus timer and has no gamification.
+It is not a focus timer: sessions are logged after the fact in one tap.
 
 ## Setup
 
@@ -45,6 +47,17 @@ Pushing to `main` runs `.github/workflows/deploy.yml`: unit tests, build, and de
 The token is stored only in the browser's IndexedDB. It is never written to the repository, the export file, or logs.
 
 On a new device, enter the same settings and use "Restore from GitHub".
+
+## Leaderboards (Supabase)
+
+Leaderboards are optional; without configuration the Friends screen explains how to enable them and the rest of the app is unaffected.
+
+1. Create a free project at supabase.com.
+2. In the SQL editor, run `supabase/schema.sql`. It creates `profiles`, `groups`, `group_members`, and `daily_stats` with row-level security, plus the `create_group`, `join_group`, and `leaderboard` functions.
+3. Authentication, URL configuration: set the Site URL to the deployed app (for example `https://guptarnav.github.io/lockin/`) and add it to the redirect URLs. Email sign-in works by default; GitHub and Google need their providers enabled.
+4. Project settings, API: copy the project URL and the anon public key. In the GitHub repository, Settings, Secrets and variables, Actions, Variables: add `SUPABASE_URL` and `SUPABASE_ANON_KEY`. Redeploy. A copy without build variables can instead enter them in Settings, Leaderboard server.
+
+What is shared, per user per day: total minutes, problems solved (LeetCode solves and re-solves plus probability problems), best 120-second Zetamac score, and streak length. Group members can read each other's rows; nobody else can. Notes, problem names, companies, and raw logs stay on the device and in the private data repository. Totals are published a few seconds after any log or game while signed in.
 
 ## Sync
 
@@ -178,11 +191,12 @@ A term is a JSON file such as `config/winter-2026.json`:
 - `milestones` (optional) seeds the checklist the first time the track is loaded.
 - `githubRepo` (optional, `owner/name`) shows daily commit counts for a public repository.
 
-Three ways to create one, none requiring code changes:
+Four ways to create one, none requiring code changes:
 
-1. Settings, Terms, "New term from current": copies the current tracks starting at the current end date. Then edit the dates and targets and Save.
-2. Settings, Data, "Import term config": load a JSON file in the format above.
-3. Edit tracks directly in Settings (add, remove, reorder, change targets and schedules).
+1. Settings, Tracks, "Add from a template": one tap adds a preset track (LeetCode, Mental math, Probability, Problem sets, Proofs, Side project, Internship apps, Reading, Competitive programming, Research, Lecture review, Gym).
+2. Settings, Terms, "New term from current": copies the current tracks starting at the current end date. Then edit the dates and targets and Save.
+3. Settings, Data, "Import term config": load a JSON file in the format above.
+4. Edit tracks directly in Settings (add, remove, reorder, change targets and schedules).
 
 Logged data is shared across terms; each term shows its own date range.
 
@@ -190,9 +204,9 @@ Logged data is shared across terms; each term shows its own date range.
 
 | Key | Action |
 |---|---|
-| `L` | Quick-log |
+| `L` | Log sheet |
 | `Z` | Start a Zetamac game |
-| `1` to `6` | Today, Zetamac, Tracks, Stats, Review, Settings |
+| `1` to `7` | Today, Tracks, Zetamac, Friends, Stats, Review, Settings |
 | `Cmd K` / `Ctrl K` | Command palette |
 | `Esc` | Close a dialog, or abandon a game |
 
@@ -207,6 +221,7 @@ src/data/          NeetCode 150
 tests/unit/        Vitest
 tests/e2e/         Playwright
 data-repo/         files for the private data repository
+supabase/          leaderboard schema and policies
 scripts/           icon generation, report bundling
 ```
 

@@ -1,7 +1,7 @@
 import { create } from 'zustand'
 import { DEFAULT_CONFIG, type TermConfig } from './lib/config'
 
-export const SCREENS = ['dashboard', 'zetamac', 'tracks', 'stats', 'review', 'settings'] as const
+export const SCREENS = ['dashboard', 'tracks', 'zetamac', 'friends', 'stats', 'review', 'settings'] as const
 export type Screen = (typeof SCREENS)[number]
 
 export type SyncState = 'off' | 'synced' | 'pending' | 'error'
@@ -20,8 +20,8 @@ interface UI {
   setConfig: (c: TermConfig) => void
   sync: { state: SyncState; detail?: string }
   setSync: (s: { state: SyncState; detail?: string }) => void
-  undo: { label: string; run: () => void; key: number } | null
-  setUndo: (u: { label: string; run: () => void } | null) => void
+  undo: { label: string; run: () => void; alt?: { label: string; run: () => void }; key: number } | null
+  setUndo: (u: { label: string; run: () => void; alt?: { label: string; run: () => void } } | null) => void
   playing: boolean
   setPlaying: (v: boolean) => void
 }
@@ -40,7 +40,7 @@ export const useUI = create<UI>((set) => ({
   },
   logOpen: false,
   logTrack: null,
-  openLog: (trackId = null) => set({ logOpen: true, logTrack: trackId }),
+  openLog: (trackId = null) => set({ logOpen: true, logTrack: trackId, undo: null }),
   closeLog: () => set({ logOpen: false }),
   paletteOpen: false,
   setPalette: (v) => set({ paletteOpen: v }),

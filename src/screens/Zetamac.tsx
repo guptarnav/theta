@@ -259,7 +259,7 @@ function OpRow({ k, label, s, update, children }: { k: 'add' | 'sub' | 'mul' | '
 
 function SettingsPanel({ s, update }: { s: ZSettings; update: (p: Partial<ZSettings>) => void }) {
   return (
-    <div className="card divide-y divide-line px-4">
+    <div className="card divide-y divide-line px-5">
       <OpRow s={s} update={update} k="add" label="Addition">
         <Range label="Addition left" v={s.addA} onChange={(addA) => update({ addA })} /> + <Range label="Addition right" v={s.addB} onChange={(addB) => update({ addB })} />
       </OpRow>

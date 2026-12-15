@@ -22,7 +22,7 @@ export function Heatmap({ byDay, from, to, today, fullMin, cell = 11, gap = 3 }:
           y={d * (cell + gap)}
           width={cell}
           height={cell}
-          rx={2}
+          rx={Math.max(2, cell / 4)}
           fill={level ? 'var(--accent)' : future ? 'transparent' : 'var(--surface-2)'}
           fillOpacity={level || 1}
           stroke={isToday && !level ? 'var(--fg-3)' : future ? 'var(--line)' : 'none'}
