@@ -168,7 +168,7 @@ function TrackTile({ t, d }: { t: Track; d: AppData }) {
         <span className="num pointer-events-none" data-testid={`units-${t.id}`}>
           {u.target ? `${fmtU(u.done)}/${fmtU(u.target)} ${t.unitLabel.split(' ')[0]}` : ''}
         </span>
-        <button className="relative z-10 -mr-1 rounded-full px-2 py-0.5 hover:bg-surface-3 hover:text-fg" aria-label={`More options for ${t.name}`} onClick={() => openLog(t.id)}>
+        <button className="relative z-10 -mr-2 -mb-1 flex h-8 w-8 items-center justify-center rounded-full hover:bg-surface-3 hover:text-fg" aria-label={`More options for ${t.name}`} onClick={() => openLog(t.id)}>
           •••
         </button>
       </div>

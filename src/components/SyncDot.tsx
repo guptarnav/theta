@@ -9,7 +9,7 @@ export function SyncDot({ onSync }: { onSync: () => void }) {
   const label = sync.state === 'synced' ? 'Synced' : sync.state === 'pending' ? 'Pending sync' : sync.state === 'off' ? 'Sync off: no token' : 'Sync error'
   return (
     <div className="relative">
-      <button aria-label={label} title={label} className="flex h-6 w-6 items-center justify-center" onClick={() => (sync.state === 'error' || sync.state === 'off' ? setOpen(!open) : onSync())}>
+      <button aria-label={label} title={label} className="flex h-8 w-8 items-center justify-center rounded-full" onClick={() => (sync.state === 'error' || sync.state === 'off' ? setOpen(!open) : onSync())}>
         <span className="block h-2 w-2 rounded-full" style={{ background: COLOR[sync.state] }} />
       </button>
       {open && (
