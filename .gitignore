@@ -23,7 +23,7 @@ dist-ssr
 *.sln
 *.sw?
 
-# lockin
+# theta
 .env
 .env.*
 !.env.example

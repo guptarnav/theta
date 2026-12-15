@@ -24,7 +24,7 @@ export function LeaderboardCard() {
       if (!sess || !live) return
       const groups = await s.myGroups()
       if (!groups.length) return live && setState('nogroup')
-      const g = groups.find((x) => x.id === localStorage.getItem('lockin-group')) ?? groups[0]
+      const g = groups.find((x) => x.id === localStorage.getItem('theta-group')) ?? groups[0]
       const today = todayKey()
       const r = await s.leaderboard(g.id, weekStart(today), today)
       if (!live) return

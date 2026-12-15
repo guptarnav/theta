@@ -8,7 +8,7 @@ export interface SocialConfig {
 
 export function socialConfig(): SocialConfig | null {
   try {
-    const o = JSON.parse(localStorage.getItem('lockin-supabase') ?? 'null')
+    const o = JSON.parse(localStorage.getItem('theta-supabase') ?? 'null')
     if (o?.url && o?.key) return o
   } catch {
     /* ignore */
@@ -19,6 +19,6 @@ export function socialConfig(): SocialConfig | null {
 }
 
 export function saveSocialConfig(c: SocialConfig | null) {
-  if (c) localStorage.setItem('lockin-supabase', JSON.stringify(c))
-  else localStorage.removeItem('lockin-supabase')
+  if (c) localStorage.setItem('theta-supabase', JSON.stringify(c))
+  else localStorage.removeItem('theta-supabase')
 }

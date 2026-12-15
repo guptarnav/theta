@@ -1,8 +1,8 @@
-# lockin
+# theta
 
 A local-first accountability tracker for CS and math students: one-tap logging, daily targets, streaks, group leaderboards, and a mental math trainer that reproduces arithmetic.zetamac.com and drills weak fact families.
 
-Live: https://guptarnav.github.io/lockin/
+Live: https://guptarnav.github.io/theta/
 
 ## What it does
 
@@ -20,10 +20,10 @@ It is not a focus timer: sessions are logged after the fact in one tap.
 Requirements: Node 20 or later.
 
 ```bash
-git clone https://github.com/guptarnav/lockin.git
-cd lockin
+git clone https://github.com/guptarnav/theta.git
+cd theta
 npm install
-npm run dev          # http://localhost:5173/lockin/
+npm run dev          # http://localhost:5173/theta/
 ```
 
 Tests:
@@ -36,13 +36,13 @@ npm run e2e          # Playwright, desktop 1440px and Pixel 7
 
 ### Deploy
 
-Pushing to `main` runs `.github/workflows/deploy.yml`: unit tests, build, and deploy to GitHub Pages. In the repository settings, set Pages to "GitHub Actions" (or run `gh api -X POST repos/OWNER/lockin/pages -f build_type=workflow`). The base path is taken from the repository name.
+Pushing to `main` runs `.github/workflows/deploy.yml`: unit tests, build, and deploy to GitHub Pages. In the repository settings, set Pages to "GitHub Actions" (or run `gh api -X POST repos/OWNER/theta/pages -f build_type=workflow`). The base path is taken from the repository name.
 
 ### Data repository and token
 
-1. Create a private repository, for example `lockin-data`, and copy the contents of `data-repo/` into it. That folder holds the weekly report workflow and its script.
+1. Create a private repository, for example `theta-data`, and copy the contents of `data-repo/` into it. That folder holds the weekly report workflow and its script.
 2. Create a fine-grained personal access token: GitHub, Settings, Developer settings, Fine-grained tokens. Repository access: only the data repository. Permissions: Contents, read and write. Nothing else.
-3. In the app, open Settings, GitHub sync. Enter `owner/lockin-data` and the token, then Save.
+3. In the app, open Settings, GitHub sync. Enter `owner/theta-data` and the token, then Save.
 
 The token is stored only in the browser's IndexedDB. It is never written to the repository, the export file, or logs.
 
@@ -54,7 +54,7 @@ Leaderboards are optional; without configuration the Friends screen explains how
 
 1. Create a free project at supabase.com.
 2. In the SQL editor, run `supabase/schema.sql`. It creates `profiles`, `groups`, `group_members`, and `daily_stats` with row-level security, plus the `create_group`, `join_group`, and `leaderboard` functions.
-3. Authentication, URL configuration: set the Site URL to the deployed app (for example `https://guptarnav.github.io/lockin/`) and add it to the redirect URLs. Email sign-in works by default; GitHub and Google need their providers enabled.
+3. Authentication, URL configuration: set the Site URL to the deployed app (for example `https://guptarnav.github.io/theta/`) and add it to the redirect URLs. Email sign-in works by default; GitHub and Google need their providers enabled.
 4. Project settings, API: copy the project URL and the anon public key. In the GitHub repository, Settings, Secrets and variables, Actions, Variables: add `SUPABASE_URL` and `SUPABASE_ANON_KEY`. Redeploy. A copy without build variables can instead enter them in Settings, Leaderboard server.
 
 What is shared, per user per day: total minutes, problems solved (LeetCode solves and re-solves plus probability problems), best 120-second Zetamac score, and streak length. Group members can read each other's rows; nobody else can. Notes, problem names, companies, and raw logs stay on the device and in the private data repository. Totals are published a few seconds after any log or game while signed in.

@@ -13,7 +13,7 @@ export function sb(): SupabaseClient | null {
   if (!c) return null
   const k = c.url + c.key
   if (!client || clientKey !== k) {
-    client = createClient(c.url, c.key, { auth: { flowType: 'pkce', persistSession: true, detectSessionInUrl: true, storageKey: 'lockin-auth' } })
+    client = createClient(c.url, c.key, { auth: { flowType: 'pkce', persistSession: true, detectSessionInUrl: true, storageKey: 'theta-auth' } })
     clientKey = k
   }
   return client

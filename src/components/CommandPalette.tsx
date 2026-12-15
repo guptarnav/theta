@@ -17,7 +17,7 @@ export function CommandPalette({ startZetamac }: { startZetamac: () => void }) {
   const cmds = useMemo<Cmd[]>(() => {
     const toggleTheme = () => {
       const dark = document.documentElement.classList.toggle('dark')
-      localStorage.setItem('lockin-theme', dark ? 'dark' : 'light')
+      localStorage.setItem('theta-theme', dark ? 'dark' : 'light')
     }
     return [
       { id: 'log', label: 'Log time', hint: 'L', run: () => openLog() },

@@ -1,4 +1,4 @@
--- lockin leaderboard schema. Run once in the Supabase SQL editor.
+-- theta leaderboard schema. Run once in the Supabase SQL editor.
 -- Only daily totals are shared. Notes, problem lists, and raw logs never leave the device
 -- except through the owner's private GitHub sync.
 

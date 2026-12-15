@@ -4,7 +4,7 @@ import { liveQuery } from 'dexie'
 import { db } from './lib/db'
 import { socialConfig } from './lib/social-config'
 import { validateConfig, type TermConfig } from './lib/config'
-import { kvGet } from './lib/db'
+import { kvGet, migrateLegacy } from './lib/db'
 import { dirtyCount, getSyncSettings, syncNow } from './lib/sync'
 import { QuickLog, UndoToast } from './components/QuickLog'
 import { SyncDot } from './components/SyncDot'
@@ -35,7 +35,7 @@ export function schedulePublish(delay = 8000) {
 export function applyConfig(c: TermConfig) {
   setBoundary(c.dayBoundaryHour)
   document.documentElement.style.setProperty('--accent', c.accent)
-  localStorage.setItem('lockin-accent', c.accent)
+  localStorage.setItem('theta-accent', c.accent)
   useUI.getState().setConfig(c)
 }
 
@@ -62,6 +62,7 @@ export default function App() {
 
   useEffect(() => {
     ;(async () => {
+      await migrateLegacy().catch((e) => console.error('migration', e))
       const c = await kvGet<TermConfig | null>('config', null)
       if (c && validateConfig(c)) applyConfig(c)
       await seedMilestones(useUI.getState().config)
@@ -91,7 +92,7 @@ export default function App() {
   }, [])
 
   const startZetamac = useCallback(() => {
-    sessionStorage.setItem('lockin-autostart', '1')
+    sessionStorage.setItem('theta-autostart', '1')
     if (screen === 'zetamac') go('dashboard')
     setTimeout(() => go('zetamac', 'play'), 0)
   }, [screen, go])
@@ -125,7 +126,7 @@ export default function App() {
             </button>
           ))}
         </nav>
-        <span className="text-lg font-semibold tracking-tight sm:hidden">lockin</span>
+        <span className="text-lg font-semibold tracking-tight sm:hidden">theta</span>
         <div className="flex items-center gap-1">
           <button className="hidden rounded-full px-3 py-1.5 text-sm text-fg-3 hover:bg-surface hover:text-fg-2 sm:block" onClick={() => openLog()} title="Log (L)">Log</button>
           <button className={`rounded-full px-3 py-1.5 text-sm hover:bg-surface ${screen === 'settings' ? 'text-fg' : 'text-fg-3 hover:text-fg-2'}`} onClick={() => go('settings')} aria-label="Settings" title="Settings (7)">

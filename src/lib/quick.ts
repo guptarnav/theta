@@ -2,7 +2,7 @@ import type { Track } from './config'
 import { dailyTargetHours } from './config'
 import type { DayKey } from './day'
 
-const KEY = 'lockin-default-mins'
+const KEY = 'theta-default-mins'
 
 /** The one-tap amount for a track: the last amount logged to it, else about half its daily target. */
 export function defaultMinutes(t: Track, day: DayKey): number {

@@ -96,7 +96,7 @@ export interface KV {
   value: unknown
 }
 
-export class LockinDB extends Dexie {
+export class ThetaDB extends Dexie {
   logs!: Table<LogRec, string>
   games!: Table<GameRec, string>
   leetcode!: Table<LeetRec, string>
@@ -106,7 +106,7 @@ export class LockinDB extends Dexie {
   reviews!: Table<ReviewRec, string>
   kv!: Table<KV, string>
 
-  constructor(name = 'lockin') {
+  constructor(name = 'theta') {
     super(name)
     this.version(1).stores({
       logs: 'id, day, trackId, updatedAt',
@@ -121,7 +121,7 @@ export class LockinDB extends Dexie {
   }
 }
 
-export const db = new LockinDB()
+export const db = new ThetaDB()
 
 export const SYNCED_TABLES = ['logs', 'games', 'leetcode', 'probability', 'outreach', 'milestones', 'reviews'] as const
 export type SyncedTable = (typeof SYNCED_TABLES)[number]
@@ -135,3 +135,33 @@ export async function kvSet(key: string, value: unknown): Promise<void> {
 }
 
 export const live = <T extends Rec>(rows: T[]) => rows.filter((r) => !r.deleted)
+
+/** The app was first published as "lockin". Copy that database into this one once, keeping the old copy. */
+export const LEGACY_DB = 'lock' + 'in'
+export async function migrateLegacy(): Promise<number> {
+  if (await kvGet('migratedLegacy', false)) return 0
+  let n = 0
+  if (await Dexie.exists(LEGACY_DB)) {
+    const old = new ThetaDB(LEGACY_DB)
+    try {
+      await old.open()
+      for (const t of [...SYNCED_TABLES, 'kv'] as const) {
+        const rows = await old.table(t).toArray()
+        if (!rows.length) continue
+        const cur = db.table(t)
+        const keyPath = t === 'kv' ? 'key' : 'id'
+        const have = new Set((await cur.toCollection().primaryKeys()) as string[])
+        const fresh = rows.filter((r: Record<string, string>) => !have.has(r[keyPath]))
+        await cur.bulkPut(fresh)
+        n += fresh.length
+      }
+    } finally {
+      old.close()
+    }
+  }
+  const sync = await kvGet<{ repo: string; token: string } | null>('sync', null)
+  const legacyRepo = '/' + LEGACY_DB + '-data'
+  if (sync?.repo.endsWith(legacyRepo)) await kvSet('sync', { ...sync, repo: sync.repo.slice(0, -legacyRepo.length) + '/theta-data' })
+  await kvSet('migratedLegacy', true)
+  return n
+}

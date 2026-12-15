@@ -145,7 +145,7 @@ function TrackTile({ t, d }: { t: Track; d: AppData }) {
   const isZ = t.kind === 'zetamac'
   const tap = async () => {
     if (isZ) {
-      sessionStorage.setItem('lockin-autostart', '1')
+      sessionStorage.setItem('theta-autostart', '1')
       go('zetamac', 'play')
       return
     }

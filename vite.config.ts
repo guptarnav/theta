@@ -4,7 +4,7 @@ import { VitePWA } from 'vite-plugin-pwa'
 import { defineConfig } from 'vite'
 
 export default defineConfig({
-  base: process.env.LOCKIN_BASE ?? '/lockin/',
+  base: process.env.THETA_BASE ?? '/theta/',
   plugins: [
     react(),
     tailwindcss(),
@@ -12,8 +12,8 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.svg', 'apple-touch-icon.png'],
       manifest: {
-        name: 'lockin',
-        short_name: 'lockin',
+        name: 'theta',
+        short_name: 'theta',
         description: 'Progress tracker and mental math trainer',
         theme_color: '#0B0B0C',
         background_color: '#0B0B0C',

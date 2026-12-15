@@ -1,4 +1,4 @@
-// Weekly report generator for the lockin-data repo. Bundled into data-repo/scripts/report.mjs
+// Weekly report generator for the theta-data repo. Bundled into data-repo/scripts/report.mjs
 // by `npm run build:report`, so the report and the in-app Review screen share one implementation.
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'

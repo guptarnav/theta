@@ -67,7 +67,7 @@ export default function Settings() {
           </div>
         </div>
         <div className="mt-4">
-          <button className="btn text-sm" onClick={() => { const dark = document.documentElement.classList.toggle('dark'); localStorage.setItem('lockin-theme', dark ? 'dark' : 'light') }}>Toggle light / dark</button>
+          <button className="btn text-sm" onClick={() => { const dark = document.documentElement.classList.toggle('dark'); localStorage.setItem('theta-theme', dark ? 'dark' : 'light') }}>Toggle light / dark</button>
         </div>
       </Section>
 
@@ -140,7 +140,7 @@ export default function Settings() {
             const blob = new Blob([await exportAll()], { type: 'application/json' })
             const a = document.createElement('a')
             a.href = URL.createObjectURL(blob)
-            a.download = `lockin-export-${new Date().toISOString().slice(0, 10)}.json`
+            a.download = `theta-export-${new Date().toISOString().slice(0, 10)}.json`
             a.click()
           }}>Export JSON</button>
           <label className="btn cursor-pointer text-sm">Import JSON<input type="file" accept="application/json" className="hidden" onChange={async (e) => {
@@ -191,7 +191,7 @@ function SyncSettings({ flash }: { flash: (m: string) => void }) {
   return (
     <Section title="GitHub sync">
       <div className="grid grid-cols-1 gap-2 text-sm sm:grid-cols-2">
-        <L label="Data repo (owner/name)"><input className="field w-full" placeholder="you/lockin-data" value={repo} onChange={(e) => setRepo(e.target.value.trim())} /></L>
+        <L label="Data repo (owner/name)"><input className="field w-full" placeholder="you/theta-data" value={repo} onChange={(e) => setRepo(e.target.value.trim())} /></L>
         <L label={has ? 'Token (saved; enter to replace)' : 'Fine-grained token'}><input type="password" autoComplete="off" className="field w-full" placeholder={has ? '••••••••' : 'github_pat_...'} value={token} onChange={(e) => setToken(e.target.value.trim())} /></L>
       </div>
       <div className="mt-3 flex flex-wrap gap-2">

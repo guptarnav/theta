@@ -17,7 +17,7 @@ export default function Friends() {
     return (
       <div className="card p-6">
         <h1 className="text-xl font-semibold">Leaderboards</h1>
-        <p className="mt-2 text-sm text-fg-2">This copy of lockin is not connected to a leaderboard server yet. Add a Supabase URL and anon key in Settings, or set them as build variables.</p>
+        <p className="mt-2 text-sm text-fg-2">This copy of theta is not connected to a leaderboard server yet. Add a Supabase URL and anon key in Settings, or set them as build variables.</p>
         <button className="btn mt-4" onClick={() => go('settings')}>Open Settings</button>
       </div>
     )
@@ -80,7 +80,7 @@ function NamePrompt({ onDone }: { onDone: () => void }) {
 function Groups({ profile, onSignOut }: { profile: Profile; onSignOut: () => void }) {
   const c = useUI((s) => s.config)
   const [groups, setGroups] = useState<Group[] | null>(null)
-  const [active, setActive] = useState<string>(() => localStorage.getItem('lockin-group') ?? '')
+  const [active, setActive] = useState<string>(() => localStorage.getItem('theta-group') ?? '')
   const [metric, setMetric] = useState<Metric>('minutes')
   const [period, setPeriod] = useState<Period>('week')
   const [rows, setRows] = useState<Row[] | null>(null)
@@ -99,7 +99,7 @@ function Groups({ profile, onSignOut }: { profile: Profile; onSignOut: () => voi
   }, [load])
   useEffect(() => {
     if (!active) return
-    localStorage.setItem('lockin-group', active)
+    localStorage.setItem('theta-group', active)
     const today = todayKey()
     const from: DayKey = period === 'today' ? today : period === 'week' ? weekStart(today) : c.start
     setRows(null)
@@ -180,7 +180,7 @@ function Groups({ profile, onSignOut }: { profile: Profile; onSignOut: () => voi
           <div className="flex items-center justify-between px-3 pb-2 pt-1 text-xs text-fg-3">
             <span>Invite code <span className="num text-fg-2">{group.code}</span></span>
             <span className="flex gap-3">
-              <button className="hover:text-fg" onClick={async () => { await navigator.clipboard.writeText(`Join my lockin group: ${location.origin}${location.pathname}#/friends  code ${group.code}`); setCopied(true); setTimeout(() => setCopied(false), 1500) }}>{copied ? 'Copied' : 'Copy invite'}</button>
+              <button className="hover:text-fg" onClick={async () => { await navigator.clipboard.writeText(`Join my theta group: ${location.origin}${location.pathname}#/friends  code ${group.code}`); setCopied(true); setTimeout(() => setCopied(false), 1500) }}>{copied ? 'Copied' : 'Copy invite'}</button>
               <button className="hover:text-fg" onClick={async () => { if (confirm(`Leave ${group.name}?`)) { await leaveGroup(group.id); setActive(''); load() } }}>Leave</button>
             </span>
           </div>

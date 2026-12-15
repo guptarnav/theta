@@ -13,7 +13,7 @@ const ZetamacStats = lazy(() => import('./ZetamacStats'))
 
 export function loadSettings(): ZSettings {
   try {
-    const s = JSON.parse(localStorage.getItem('lockin-zsettings') ?? 'null')
+    const s = JSON.parse(localStorage.getItem('theta-zsettings') ?? 'null')
     if (s && validSettings(s)) return s
   } catch {
     /* ignore */
@@ -91,8 +91,8 @@ function Play({ mode }: { mode: 'standard' | 'drill' }) {
   }, [settings, drill])
 
   useEffect(() => {
-    if (sessionStorage.getItem('lockin-autostart')) {
-      sessionStorage.removeItem('lockin-autostart')
+    if (sessionStorage.getItem('theta-autostart')) {
+      sessionStorage.removeItem('theta-autostart')
       start()
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -151,7 +151,7 @@ function Play({ mode }: { mode: 'standard' | 'drill' }) {
   const update = (p: Partial<ZSettings>) => {
     const s = { ...settings, ...p }
     setSettings(s)
-    if (validSettings(s)) localStorage.setItem('lockin-zsettings', JSON.stringify(s))
+    if (validSettings(s)) localStorage.setItem('theta-zsettings', JSON.stringify(s))
   }
 
   if (phase === 'setup')

@@ -9,9 +9,10 @@
     <meta name="description" content="Progress tracker and mental math trainer." />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <title>lockin</title>
+    <title>theta</title>
     <script>
-      try { var t = localStorage.getItem('lockin-theme'); if (t === 'light') document.documentElement.classList.remove('dark'); var a = localStorage.getItem('lockin-accent'); if (a) document.documentElement.style.setProperty('--accent', a) } catch (e) {}
+      try { for (var i = localStorage.length - 1; i >= 0; i--) { var k = localStorage.key(i); if (k && k.indexOf('lock' + 'in-') === 0) { var n = 'theta-' + k.slice(7); if (localStorage.getItem(n) === null) localStorage.setItem(n, localStorage.getItem(k)) } } } catch (e) {}
+      try { var t = localStorage.getItem('theta-theme'); if (t === 'light') document.documentElement.classList.remove('dark'); var a = localStorage.getItem('theta-accent'); if (a) document.documentElement.style.setProperty('--accent', a) } catch (e) {}
     </script>
   </head>
   <body>

@@ -29,7 +29,7 @@ export function QuickLog() {
 
   useEffect(() => {
     if (logOpen) {
-      const last = localStorage.getItem('lockin-last-track')
+      const last = localStorage.getItem('theta-last-track')
       const id = logTrack ?? (last && tracks.some((t) => t.id === last) ? last : tracks[0]?.id ?? '')
       setTrack(id)
       const t = tracks.find((x) => x.id === id)
@@ -41,7 +41,7 @@ export function QuickLog() {
 
   const submit = async (m: number = mins) => {
     if (!m || m <= 0 || !track) return
-    localStorage.setItem('lockin-last-track', track)
+    localStorage.setItem('theta-last-track', track)
     rememberMinutes(track, m)
     const id = await addLog(track, m, note)
     closeLog()

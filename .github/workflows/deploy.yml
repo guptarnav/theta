@@ -27,7 +27,7 @@ jobs:
       - run: npx vitest run
       - run: npm run build
         env:
-          LOCKIN_BASE: /${{ github.event.repository.name }}/
+          THETA_BASE: /${{ github.event.repository.name }}/
           VITE_SUPABASE_URL: ${{ vars.SUPABASE_URL }}
           VITE_SUPABASE_ANON_KEY: ${{ vars.SUPABASE_ANON_KEY }}
       - uses: actions/upload-pages-artifact@v3
