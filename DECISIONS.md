@@ -59,7 +59,7 @@ Judgment calls made while building lockin, in ticket order.
 
 ## Ticket 5: tracks
 
-- NeetCode 150 is stored as JSON with LeetCode URLs (`src/data/neetcode150.json`). The list was written from the published NeetCode 150 roadmap (18 topics, 150 problems, counts per topic checked). It was not verified against neetcode.io from the build machine: the site renders client-side and could not be fetched as static content. Status: unverified; see the README for how to correct it.
+- NeetCode 150 is stored as JSON with LeetCode URLs (`src/data/neetcode150.json`). The list was written from the published NeetCode 150 roadmap (18 topics, 150 problems, counts per topic checked). Verification against neetcode.io was attempted: `/roadmap` returns 200, but the HTML contains no problem data (it is rendered client-side from a JS bundle), so the list could not be checked automatically. Status: unverified.
 - LeetCode statuses: todo, solved alone, solved with help. "With help" schedules re-solves at +1, +3, and +7 days. Marking a due re-solve done clears due dates up to today and keeps the original status and solve date.
 - Probability: wrong answers get reviews at +2 and +7 days. A missed review schedules another review at +2 days if none remain.
 - Outreach: a "sent" email with no follow-up recorded is flagged after 5 business days (weekends excluded; holidays are not modeled).
