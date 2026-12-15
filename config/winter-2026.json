@@ -1,0 +1,21 @@
+{
+  "id": "winter-2026",
+  "name": "Winter break 2026",
+  "start": "2026-12-15",
+  "end": "2027-01-11",
+  "timezone": "Asia/Kolkata",
+  "reportTimezone": "Asia/Kolkata",
+  "dayBoundaryHour": 4,
+  "streakMinHours": 4,
+  "accent": "#22C55E",
+  "tracks": [
+    { "id": "mental-math", "name": "Mental math", "kind": "zetamac", "unitTarget": 10, "unitLabel": "pts over baseline", "daily": [{ "from": "2026-12-15", "hours": 0.25 }] },
+    { "id": "leetcode", "name": "LeetCode", "kind": "leetcode", "unitTarget": 60, "unitLabel": "problems", "daily": [{ "from": "2026-12-15", "hours": 2.0 }] },
+    { "id": "probability", "name": "Probability", "kind": "probability", "unitTarget": 150, "unitLabel": "problems", "daily": [{ "from": "2026-12-15", "hours": 1.25 }] },
+    { "id": "rapt", "name": "RAPT", "kind": "milestones", "unitTarget": null, "unitLabel": "milestones", "githubRepo": "guptarnav/RAPT", "daily": [{ "from": "2026-12-15", "hours": 1.75 }],
+      "milestones": ["Data pipeline: pull and clean price history", "Pair selection: correlation and cointegration screen", "Spread model and z-score signals", "Backtester with costs and slippage", "Walk-forward evaluation", "Risk metrics: Sharpe, drawdown, turnover", "Writeup and README"] },
+    { "id": "outreach", "name": "Outreach", "kind": "outreach", "unitTarget": 50, "unitLabel": "emails", "daily": [{ "from": "2026-12-15", "hours": 1.0 }] },
+    { "id": "java", "name": "Java", "kind": "milestones", "unitTarget": null, "unitLabel": "milestones", "daily": [{ "from": "2026-12-15", "hours": 0 }, { "from": "2027-01-05", "hours": 1.0 }],
+      "milestones": ["Syntax, types, control flow", "Classes, objects, constructors", "Inheritance and polymorphism", "Interfaces and abstract classes", "Exceptions and file I/O", "Generics and collections", "JUnit basics", "One small OOP project"] }
+  ]
+}
