@@ -118,3 +118,12 @@ $$;
 grant execute on function public.create_group(text) to authenticated;
 grant execute on function public.join_group(text) to authenticated;
 grant execute on function public.leaderboard(uuid, date, date) to authenticated;
+
+-- Newer Supabase projects do not grant table privileges to API roles automatically.
+-- Signed-in users get exactly what the policies above allow; anonymous visitors get nothing.
+grant usage on schema public to authenticated;
+grant select, insert, update, delete on public.profiles to authenticated;
+grant select, insert, update, delete on public.daily_stats to authenticated;
+grant select on public.groups to authenticated;
+grant select, delete on public.group_members to authenticated;
+revoke all on public.profiles, public.groups, public.group_members, public.daily_stats from anon;
